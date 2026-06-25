@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}O'chirishni tasdiqlash{% endblock %}
+
+{% block content %}
+    <h1>Talabani o'chirish</h1>
+
+    {% comment %}
+        TODO (2.4-band): tasdiqlash xabarini talabaning ismi/familiyasi
+        bilan shaxsiylashtiring, masalan:
+
+        <p>Haqiqatan ham <strong>{{ object.ism }} {{ object.familiya }}</strong>
+           ni o'chirmoqchimisiz?</p>
+
+        DIQQAT: DeleteView'da o'chiriladigan obyekt har doim 'object'
+        nomi bilan keladi (context_object_name yozmasangiz ham shu nom
+        ishlaydi).
+    {% endcomment %}
+
+    <p>Haqiqatan ham bu talabani o'chirmoqchimisiz?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Ha, o'chir</button>
+        <a href="{% url 'royxat' %}">Bekor qilish</a>
+    </form>
+{% endblock %}

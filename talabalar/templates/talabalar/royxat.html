@@ -1,0 +1,159 @@
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f9;
+        padding: 30px;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: auto;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .title {
+        color: #333;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: #4f46e5;
+        color: white;
+    }
+
+    th, td {
+        padding: 14px;
+        text-align: center;
+    }
+
+    tbody tr:nth-child(even) {
+        background: #f8fafc;
+    }
+
+    tbody tr:hover {
+        background: #e0e7ff;
+        transition: 0.3s;
+    }
+
+    .btn {
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        color: white;
+        font-size: 14px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn-add {
+        background: #22c55e;
+    }
+
+    .btn-add:hover {
+        background: #16a34a;
+    }
+
+    .btn-edit {
+        background: #3b82f6;
+    }
+
+    .btn-edit:hover {
+        background: #2563eb;
+    }
+
+    .btn-delete {
+        background: #ef4444;
+    }
+
+    .btn-delete:hover {
+        background: #dc2626;
+    }
+
+    .status-active {
+        color: #16a34a;
+        font-weight: bold;
+    }
+
+    .status-passive {
+        color: #dc2626;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container">
+
+    <div class="header">
+        <h2 class="title">📚 Talabalar Ro'yxati</h2>
+
+        <a class="btn btn-add" href="{% url 'create' %}">
+            + Yangi talaba
+        </a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Ism</th>
+                <th>Familiya</th>
+                <th>Guruh</th>
+                <th>Yosh</th>
+                <th>Holati</th>
+                <th>Amallar</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for t in talabalar %}
+            <tr>
+                <td>{{ t.ism }}</td>
+                <td>{{ t.familiya }}</td>
+                <td>{{ t.guruh }}</td>
+                <td>{{ t.yosh }}</td>
+
+                <td>
+                    {% if t.faol %}
+                        <span class="status-active">✅ Faol</span>
+                    {% else %}
+                        <span class="status-passive">❌ Nofaol</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a class="btn btn-edit"
+                       href="{% url 'update' t.pk %}">
+                        ✏️ Tahrir
+                    </a>
+
+                    <a class="btn btn-delete"
+                       href="{% url 'delete' t.pk %}">
+                        🗑️ O'chirish
+                    </a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="6">
+                    Hozircha talabalar mavjud emas.
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
